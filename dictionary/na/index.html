@@ -8,4 +8,7 @@ function setup(){sel.replaceChildren(new Option("All entries","all"));groups().f
 function render(){const term=q.value.trim().normalize("NFC").toLowerCase();results.replaceChildren();let count=0;groups().forEach((g,i)=>{if(sel.value!=="all"&&sel.value!==String(i))return;const rows=g.rows.filter(r=>r.some(x=>x.normalize("NFC").toLowerCase().includes(term)));if(!rows.length)return;count+=rows.length;const h=document.createElement("h2");h.textContent=g.name+" ("+rows.length+")";results.append(h);const grid=document.createElement("div");grid.className="entries";for(const [w,m,o] of rows){const card=document.createElement("article");card.className="entry";const title=document.createElement("strong");title.textContent=w;const meaning=document.createElement("div");meaning.textContent=m;card.append(title,meaning);if(o){const small=document.createElement("small");small.textContent=o;card.append(small)}grid.append(card)}results.append(grid)});const total=groups().reduce((n,g)=>n+g.rows.length,0);document.getElementById("count").textContent=count+" of "+total+" recorded entries";if(!count){const p=document.createElement("p");p.textContent="No matching entries.";results.append(p)}}
 q.addEventListener("input",render);sel.addEventListener("change",render);
 
-setup();</script></body></html>
+setup();
+function selectPeriodFromHash(){const ids={"#early":"0","#old-tata":"1","#old-kakus":"2"};sel.value=ids[location.hash]??"all";render()}
+selectPeriodFromHash();window.addEventListener("hashchange",selectPeriodFromHash);
+</script></body></html>
