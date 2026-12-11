@@ -60,7 +60,9 @@ const lateNaData={
  kakus:{
   description:"A later dialect of Na spoken in Kakus, the birthplace of Na, 478 years after the Early Na reference date.",
   fields:[["Consonants","f, v, b, n"],["Monophthongs","a, i, u, e, o"],["Diphthongs","ei"],["Word order","VSO, SVO, SOV"],["Negation","nei after the verb"],["Successor language","Kakus"]],
-  examples:[["fe","Fire","pai"]]
+  examples:[["a","Be angry","a"],["nei","Negation","i"],["u","Grass","u"],["fa","Animal / prey","pa"],["fu","Enemy / danger","pu"],["fe","Fire","pai"],["fo","Tree","pau"],["va","Stone","ba"],["vi","Dark","bi"],["vu","Cry","bu"],["ve","Beautiful / like / love","bai"],["vo","Run","bau"],["bi","Drink / beverage","mi"],["bu","Food","mu"],["be","Sleep","mai"],["bo","Die / disappear / end","mau"],["na","Person","na"],["nu","Morning / daytime","nu"]],
+  compounds:[["fobu","Fruit","fo + bu"],["nabu","Eat together / meal","na + bu"],["vafe","Heated stone","va + fe"],["nufe","Sun","nu + fe"],["vibe","Night / sleep","vi + be"],["nafu","Hostile person","na + fu"]],
+  soundChanges:[["p → f",""],["b → v",""],["m → b","Word-initial, after the earlier b → v shift"],["ai → e",""],["au → o",""],["n → [ɲ]","Before i"],["i → nei","Negative word; the intermediate development is not yet specified"] ]
  }
 };
 function renderNaPeriods(){
@@ -83,6 +85,19 @@ function renderNaPeriods(){
   const intro=document.createElement("p");intro.textContent=data.description;target.append(date,intro);
   const dl=document.createElement("dl");
   for(const [k,v] of data.fields){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k;dd.textContent=v;dl.append(dt,dd)}target.append(dl);
+  if(id==="kakus"){
+   const changes=document.createElement("h3");changes.textContent="Historical sound changes";target.append(changes);
+   const list=document.createElement("dl");for(const [change,condition] of data.soundChanges){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=change;dd.textContent=condition||"From Early Na";list.append(dt,dd)}target.append(list);
+   const total=document.createElement("p");total.className="muted";total.textContent="24 confirmed lexical entries: 18 inherited words and 6 compounds.";target.append(total);
+   function wordGroup(label,words,sourceLabel){
+    const heading=document.createElement("h3");heading.textContent=label;target.append(heading);
+    const grid=document.createElement("div");grid.className="words";
+    for(const [word,meaning,source] of words){const cell=document.createElement("div");cell.className="word";const b=document.createElement("b");b.textContent=word;const small=document.createElement("small");small.className="na-etymology";small.textContent=sourceLabel+source;cell.append(b,document.createTextNode(meaning),small);grid.append(cell)}target.append(grid);
+   }
+   wordGroup("Inherited vocabulary (18)",data.examples,"Early Na: ");
+   wordGroup("Compound vocabulary (6)",data.compounds,"Components: ");
+   return;
+  }
   const title=document.createElement("h3");title.textContent="Selected vocabulary";target.append(title);
   const grid=document.createElement("div");grid.className="words";
   for(const [word,meaning,ancestor] of data.examples){const cell=document.createElement("div");cell.className="word";const b=document.createElement("b");b.textContent=word;cell.append(b,document.createTextNode(meaning));if(ancestor){const source=document.createElement("small");source.className="na-etymology";source.textContent="Early Na: "+ancestor;cell.append(source)}grid.append(cell)}
