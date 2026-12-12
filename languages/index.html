@@ -220,10 +220,41 @@ function ratsakProfile(early){
 function renderRatsak(){ratsakProfile(true)}
 function renderRatsakDialect(){ratsakProfile(false)}
 
+
 function renderTatak(){
- const p=document.createElement("p");p.textContent="Independent Tatak began in 42,921 BCE, following a 66-year dialect stage. Its independent-period phonology, grammar, vocabulary and script have not yet been designed.";details.append(p);
- details.append(dictionaryLink("kakus","Ancestral Tatak Dialect","89 lexical entries · 43 syllabograms","#tatak-dialect"));
- const a=document.createElement("a");a.href="#tatak-dialect";a.textContent="Read the ancestral dialect profile under Kakus";details.append(a);
+ const section=document.createElement("section");
+ function heading(t){const h=document.createElement("h3");h.textContent=t;section.append(h)}
+ function para(t){const p=document.createElement("p");p.textContent=t;section.append(p)}
+ function fields(rows){const dl=document.createElement("dl");for(const [k,v] of rows){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k;dd.textContent=v;dl.append(dt,dd)}section.append(dl)}
+ para("Early Tatak began in 42,921 BCE after a 66-year dialect stage. The regional contact koine became the native language of successive generations in the west-central Deler river plain. External contact continued while home, family, play and personal memory became additional domains of lexical innovation. The end date of Early Tatak remains unspecified.");
+ section.append(dictionaryLink("tatak","Early Tatak Dictionary","118 entries · 116 distinct forms · 45 syllabograms","#early"));
+ section.append(dictionaryLink("kakus","Ancestral Tatak Dialect","89 entries · 43 syllabograms","#tatak-dialect"));
+ const a=document.createElement("a");a.href="#tatak-dialect";a.textContent="Read the ancestral dialect profile under Kakus";section.append(a);
+ heading("Phonology and historical development");
+ fields([["Consonants","p, b, k, n, f, v, s"],["Monophthongs","a, i, u, e, o"],["Diphthong","ei (one nucleus)"],["Phoneme inventory","13, unchanged"],["Stress","Fixed on the final syllable"],["Syllable structure","V, CV, VC, CVC"],["Codas","k, s"],["Clusters","At most two consonants medially (coda + onset); no initial or final clusters"],["Vowel length / tone / unstressed reduction","None"],["Allophony (word-internal)","/p/ → [b] and /s/ → [z] between vowels; /k n/ → [c ɲ] before /i e ei/; /f v/ → [ɸ β] before /u o/; otherwise phonemes retain their basic realization."],["Neutralization","/p/ and /b/ coincide phonetically intervocalically; contrast retained elsewhere"]]);
+ para("The loan adaptation rules continue from the dialect. Whether each new allophone arose internally or through contact is not yet specified. The name Tatak is a retrospective archive label; /t/ is not in the Early Tatak phoneme inventory.");
+ heading("Lexicon and semantic change");
+ fields([["Recorded entries","118: 89 inherited, 12 additional loans (four each from Bapek, Tantak and Ratsak), 17 innovations"],["Separate idiomatic phrase","nako nabu — a meal with friends (not counted as a lexical entry)"],["kus","Settlement; homeland"],["nako","Companion; friend; close person"],["nasa","Speak; word / language; manner of speaking"],["nebu","Sing in longing for home; miss one's homeland"],["beina","Nostalgia; miss a past event or person"],["kove","Attachment to a familiar home; contracted from koba + ve (intermediate stages unspecified)"]]);
+ para("Individual dates of donor words and borrowings within the Early periods are undetermined. The inventory represents the stage as a whole. Existing homonyms are retained.");
+ heading("Grammar and syntax");
+ fields([["Word order","SOV unmarked; SVO and VSO allowed when context resolves roles"],["Negation","nei immediately after the verb"],["Questions","Sentence-final ei"],["Possession","Possessor + possessed noun"],["Adjectives","Before nouns"],["Case / plural / agreement","None"],["Tense and aspect","No grammatical markers; time words and context"],["Personal pronouns","ni, ki, nani, naki; no dedicated third-person form"],["Omission","Subject and object may be omitted when recoverable from context"],["Predication","Nouns and adjectives may be direct predicates; no copula"],["Information source","No obligatory evidential marker"]]);
+ heading("Pragmatics and sociolinguistics");
+ para("The earlier practices of clarification, paraphrase, accommodation and voluntary source attribution continue. An interrogative can function as an invitation in context without a separate grammatical marker. The meaning of kus may carry a personal sense of belonging, but individual speakers differ in their attachment to home.");
+ heading("Early Tatak Script");
+ fields([["Inventory","45 syllabograms: all 43 dialect signs unchanged; two new signs bei and beik"],["Direction","Left to right; lines top to bottom"],["Word separation / punctuation","None"],["Sentence boundary","One sentence per line"],["Numerals","None"],["Media","Wood and stone"],["Representation","Phonemic syllables; conditioned allophones do not receive separate signs"]]);
+ const chart=document.createElement("div");chart.className="kakus-chart";const title=document.createElement("h3");title.textContent="Canonical Syllabary — 45 signs";chart.append(title);
+ for(const [name,keys] of [["Inherited signs — 43",Object.keys(tatakData.signs)],["New signs — 2",earlyTatakData.newSigns]]){const sub=document.createElement("p");sub.className="chart-sub";sub.textContent=name;chart.append(sub);const grid=document.createElement("div");grid.className="kakus-grid";for(const s of keys){const cell=document.createElement("div");cell.className="kakus-cell";const svg=earlyTatakSVG(s);svg.style.maxWidth="";const label=document.createElement("span");label.textContent=s;cell.append(svg,label);grid.append(cell)}chart.append(grid)}section.append(chart);
+ heading("Example sentences");
+ for(const [w,m] of earlyTatakData.examples){const p=document.createElement("div");p.className="kakus-chart";p.append(earlyTatakSVG(w));for(const t of [w+".","["+earlyTatakIPA(w)+"]",m]){const q=document.createElement("p");q.textContent=t;p.append(q)}section.append(p)}
+ heading("Writing culture and lost personal record");
+ para("The inherited nasapo and vepo traditions coexist with bonasapo (ancestral-story records) and beinapo (personal-memory records). A beinapo need not be a gift; some were written for the writer alone.");
+ para("The following is a lost personal record known only to the creator. It is not an extant literary work; its author, exact date, original circumstances and outcome are unknown. The oldest surviving literary work remains You Amid the White (23,113 BCE).");
+ for(const [w,m] of earlyTatakData.memory){const p=document.createElement("div");p.className="kakus-chart";p.append(earlyTatakSVG(w));for(const t of [w+".","["+earlyTatakIPA(w)+"]",m]){const q=document.createElement("p");q.textContent=t;p.append(q)}section.append(p)}
+ heading("In-world research — 1760 CE");
+ para("Twenty-one candidate artifacts are provisionally attributed to Early Tatak: fourteen stone inscriptions and seven fossilized wood fragments. Stratigraphy and sign shapes support a tentative separation from the dialect material, but the distinction is uncertain.");
+ fields([["Affiliation","Kakus lineage is a leading hypothesis"],["Phonology / grammar","Not reconstructed at this stage of the design"],["Observed writing","Some signs recognized; exact count deferred"],["Deciphered vocabulary","Count deferred pending descendant languages, loan evidence and surviving records"],["Unknown to researchers","Exact independence date, koine nativization and personal-memory writing culture"],["Lost personal record above","Not extant; researchers do not know of its existence"]]);
+ para("The in-world research picture is provisional and will be reassessed as descendant languages, contact loans and archaeological evidence are developed. Creator-side facts, surviving evidence and researchers' interpretations remain distinct.");
+ details.append(section);
 }
 function renderTatakDialect(){
  const section=document.createElement("details");section.className="dialect-panel";section.id="tatak-dialect";
